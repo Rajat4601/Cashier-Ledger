@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cashier Ledger</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="stylesheet" href="new.css">
+</head>
+
+<body>
+  <h1>Cashier Ledger</h1>
+
+  <!-- Navigation Tabs -->
+  <div style="margin-bottom: 20px;">
+    <button onclick="showLedger()"> Ledger</button>
+    <button onclick="showDenominationSettings()"> Denomination Settings</button>
+    <button onclick="showTransactionHistory()"> Transaction History</button> <!-- New Button -->
+  </div>
+
+  <!-- ===================== Ledger Section ===================== -->
+  <div id="ledgerSection">
+    <!-- Form -->
+    <div>
+      <label>Date:</label>
+      <input type="date" id="date" />
+
+      <label>Particulars:</label>
+      <input type="text" id="particulars" placeholder="Enter details" />
+
+      <label>Transaction Type:</label>
+      <select id="transactionType" onchange="toggleTransactionFields()">
+        <option value="">Select Type</option>
+        <option value="Credit">Receive (Credit)</option>
+        <option value="Debit">Pay (Debit)</option>
+      </select>
+
+      <label>Payment Method:</label>
+      <select id="method" onchange="togglePaymentMethod()">
+        <option value="">Select Payment Method</option>
+        <option value="Cash">Cash</option>
+        <option value="UPI">UPI</option>
+      </select>
+
+      <!-- Cash Denominations -->
+      <div id="cashDetails" style="display: none;">
+        <h3>Enter Cash Denominations</h3>
+        <div id="denominationContainer">
+          <!-- Active denominations will appear dynamically from settings -->
+        </div>
+      </div>
+
+      <br><br>
+      <label>Total Amount (₹):</label>
+      <input type="number" id="amount" />
+
+      <label>Notes:</label>
+      <textarea id="notes" rows="3"></textarea>
+
+      <br><br>
+      <button onclick="addEntry()">Add Entry</button>
+      <button onclick="exportExcel()">Export to Excel</button>
+    </div>
+
+    <!-- Ledger Table -->
+    <table id="ledgerTable">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Date</th>
+          <th>Particulars</th>
+          <th>Debit (₹)</th>
+          <th>Credit (₹)</th>
+          <th>Cr/Dr</th>
+          <th>Balance (₹)</th>
+          <th>Payment Method</th>
+          <th>Notes</th>
+          <th>Cash Denominations</th>  <!-- New Column -->
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- ===================== Transaction History Section ===================== -->
+  <div id="transactionHistorySection" style="display: none;">
+    <h2>Transaction History</h2>
+    <label>From Date:</label>
+    <input type="date" id="fromDate" />
+    
+    <label>To Date:</label>
+    <input type="date" id="toDate" />
+    
+    <button onclick="filterTransactions()">Show History</button>
+    <button onclick="showLedger()">Back to Ledger</button>
+    
+    <!-- Export Button for Transaction History -->
+    <button onclick="exportTransactionHistory()">Export Transaction History to Excel</button>
+    
+    <table id="transactionHistoryTable">
+      <thead>
+        <tr>
+          <th>S.No</th>
+          <th>Date</th>
+          <th>Particulars</th>
+          <th>Debit (₹)</th>
+          <th>Credit (₹)</th>
+          <th>Cr/Dr</th>
+          <th>Balance (₹)</th>
+          <th>Payment Method</th>
+          <th>Notes</th>
+          <th>Cash Denominations</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- ===================== Denomination Settings Section ===================== -->
+  <div id="denominationSettings" style="display: none;">
+    <h2>Denomination Settings</h2>
+    <p>Select which denominations to show in your Cash section:</p>
+
+    <div id="settingsContainer">
+      <label><input type="checkbox" value="2000"> ₹2000</label><br>
+      <label><input type="checkbox" value="1000"> ₹1000</label><br>
+      <label><input type="checkbox" value="500"> ₹500</label><br>
+      <label><input type="checkbox" value="200"> ₹200</label><br>
+      <label><input type="checkbox" value="100"> ₹100</label><br>
+      <label><input type="checkbox" value="50"> ₹50</label><br>
+      <label><input type="checkbox" value="20"> ₹20</label><br>
+      <label><input type="checkbox" value="10"> ₹10</label><br>
+      <label><input type="checkbox" value="5"> ₹5</label><br>
+      <label><input type="checkbox" value="1"> ₹1</label><br>
+    </div>
+
+    <br>
+    <button onclick="saveDenominationSettings()">Save Settings</button>
+  </div>
+
+  <script src="new.js"></script>
+</body>
+
+</html>
